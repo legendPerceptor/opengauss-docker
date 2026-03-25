@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  opengauss:
+    image: opengauss/opengauss:latest
+    container_name: opengauss-db
+    restart: unless-stopped
+    environment:
+      GS_PASSWORD: ${PG_PASSWORD:-Enmo@123}
+      PGDATA: /var/lib/opengauss/data
+    ports:
+      - "5433:5432"
+    volumes:
+      - opengauss_data:/var/lib/opengauss
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U opengauss"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  opengauss_data:
